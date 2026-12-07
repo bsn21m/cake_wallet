@@ -264,6 +264,11 @@ abstract class DashboardViewModelBase with Store {
           value: () => tradeFilterStore.displayJupiter,
           onChanged: () =>
               tradeFilterStore.toggleDisplayExchange(ExchangeProviderDescription.jupiter)),
+      SwapProviderFilterItem(
+          providerDescription: ExchangeProviderDescription.flashnet,
+          value: () => tradeFilterStore.displayFlashnet,
+          onChanged: () =>
+              tradeFilterStore.toggleDisplayExchange(ExchangeProviderDescription.flashnet)),
     ];
     filterItems = [
       // FilterItem(
@@ -331,6 +336,13 @@ abstract class DashboardViewModelBase with Store {
   @computed
   bool get isMigratingToIronwood =>
       wallet.type == WalletType.zcash && (zcash?.hasOrchardMigratableBalance(wallet) ?? false);
+
+  @computed
+  bool get requiresKeyImageSync =>
+      wallet.type == WalletType.monero &&
+      wallet.isHardwareWallet &&
+      status is SyncedSyncStatus &&
+      (monero?.hasUnknownKeyImages(wallet) ?? false);
 
   @computed
   bool get requiresManualShield =>
